@@ -9,7 +9,7 @@ Version 1.1, made for **Steam build 24946020**. The installer refuses any other 
 ## Install
 
 1. Start the game once, then close it.
-2. Click **Code > Download ZIP** above and unpack it into a folder you will keep.
+2. Download the zip from the [latest release](https://github.com/papabearltxxp/Bloodlines2-Performance-Mod/releases/latest) and unpack it into a folder you will keep.
 3. Playing with **DLAA at 4K**? Open `settings.txt` and set `dlaa4k = on`. With DLSS Quality, Balanced or Performance, leave it off.
 4. Double-click `Install.bat`. Start the game from Steam as usual.
 
@@ -50,7 +50,7 @@ Not measured: other graphics cards, combat, indoor areas, sessions of several ho
 
 - The game sets itself back to Ultra at every start. That is the game, not this mod.
 - Crash tracing for the graphics card is off with this mod. Turn `overhead` off if you want to send crash reports.
-- Tests for the installer: `tests/test-install.ps1 -RealExe <path to Bloodlines2-Win64-Shipping.exe>`. They only work on copies.
+- Tests for the installer (in this repository, not in the release zip): `tests/test-install.ps1 -RealExe <path to Bloodlines2-Win64-Shipping.exe>`. They only work on copies.
 
 ## Credits
 

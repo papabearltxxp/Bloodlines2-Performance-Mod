@@ -3,3 +3,4 @@
 *.ini text eol=crlf
 settings.txt text eol=crlf
 *.png binary
+*.yml text eol=lf
