@@ -3,6 +3,8 @@
 
 freeze    = on
 lighting  = on
+overlap   = on
+vrs       = on
 overhead  = on
 
 # Only for DLAA at 4K. Leave it off if you play with DLSS Quality, Balanced or Performance.

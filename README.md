@@ -1,8 +1,8 @@
 # Bloodlines 2 performance mod
 
-Removes the half second freezes while moving through the city in *Vampire: The Masquerade - Bloodlines 2* on PC, and raises the frame rate at Ultra.
+Removes the half second freezes while moving through the city in *Vampire: The Masquerade - Bloodlines 2* on PC, and raises the frame rate by 12 to 31% at Ultra. No frame generation, and no visible difference found in side by side screenshots.
 
-Version 1.1, made for **Steam build 24946020**. The installer refuses any other game version, so a game update needs a new mod version.
+Version 1.2, made for **Steam build 24946020**. The installer refuses any other game version, so a game update needs a new mod version.
 
 ![Ultra + DLAA, mod off vs mod on](charts/ultra-dlaa.png)
 
@@ -23,6 +23,8 @@ One file: `%LOCALAPPDATA%\Bloodlines2\Steam\Saved\Config\Windows\Engine.ini`. No
 |---|---|---|
 | `freeze` | on | The game threw away old prepared shaders in one go while you moved, which froze it for over half a second. It now keeps them. Cost: about 0.7 GB more memory in a 10 minute test. |
 | `lighting` | on | Cheaper fog, bounce light and lamp shadow steps. No difference seen in side by side screenshots. |
+| `overlap` | on | New in 1.2. Reflections now run while the card would otherwise wait for bounce light, instead of after it. Same picture, better order. |
+| `vrs` | on | New in 1.2. Lets the engine use variable rate shading, a graphics card feature that shades flat areas in larger blocks. No difference seen in side by side screenshots. |
 | `overhead` | on | Graphics card crash tracing off, fewer shader builders at once, larger upload blocks. |
 | `dlaa4k` | off | For DLAA at 4K. Some lighting steps are sized in pixels, so DLAA makes them 1.5 times finer than DLSS Quality does. This puts them back to the DLSS Quality size. No difference seen in side by side screenshots. |
 | `extrafps` | off | About 5% more FPS, but it changes the picture: slightly darker, softer light and fewer far lamps. |
@@ -32,17 +34,36 @@ After changing a switch, close the game and run `Install.bat` again.
 
 ## Measured results
 
-RTX 5070 Ti, i9-14900K, 64 GB RAM, 3840x2160, Ultra, frame generation off. Same 45 second street run every time.
+RTX 5070 Ti, i9-14900K, 64 GB RAM, Ultra, frame generation off. Same 45 second street run every time. "Freeze" is the longest single frame.
 
-| Setting | Mod | Runs | Average FPS | 1% low | Worst frame |
-|---|---|---|---|---|---|
-| Ultra + DLAA | off | 2 | 53.5 | 38.7 | 378 ms |
-| Ultra + DLAA | on, `dlaa4k` off | 1 | 59.1 | 46.4 | 33 ms |
-| Ultra + DLAA | on, `dlaa4k` on | 2 | **63.9** | **50.8** | **34 ms** |
-| Ultra + DLSS Quality | off | 3 | 77.2 | 57.6 | 754 ms |
-| Ultra + DLSS Quality | on | 2 | **84.7** | **68.0** | **38 ms** |
+### 4K
 
-![Every DLSS mode at 4K](charts/all-modes.png)
+| Mode | FPS off | FPS on | Gain | 1% low off | 1% low on | Freeze off | Freeze on |
+|---|---|---|---|---|---|---|---|
+| DLAA (`dlaa4k` on) | 53.5 | **70.1** | +31% | 38.7 | **55.7** | 378 ms | **40 ms** |
+| DLSS Quality | 77.2 | **92.4** | +20% | 57.6 | **72.4** | 754 ms | **37 ms** |
+| DLSS Balanced | 82.7 | **98.9** | +20% | 50.7 | **76.9** | 200 ms | **45 ms** |
+| DLSS Performance | 91.3 | **108.2** | +19% | 66.4 | **82.5** | 182 ms | **46 ms** |
+
+The High preset with the mod on: DLAA 73.8, Quality 96.7, Balanced 103.4, Performance 110.0 FPS. High without the mod was not measured.
+
+![Every DLSS mode at 4K](charts/4k.png)
+
+### 1440p and 1080p
+
+| Mode | FPS off | FPS on | Gain | 1% low off | 1% low on | Freeze off | Freeze on |
+|---|---|---|---|---|---|---|---|
+| 1440p DLAA | 86.3 | **103.1** | +19% | 64.9 | **77.9** | 90 ms | **34 ms** |
+| 1440p DLSS Quality | 109.6 | **129.0** | +18% | 78.1 | **93.2** | 46 ms | **26 ms** |
+| 1440p DLSS Balanced | 113.7 | **132.5** | +17% | 73.8 | **95.0** | 242 ms | **35 ms** |
+| 1440p DLSS Performance | 119.7 | **134.5** | +12% | 73.3 | **93.2** | 285 ms | **52 ms** |
+| 1080p DLAA | 108.7 | **128.9** | +19% | 78.1 | **88.7** | 105 ms | **30 ms** |
+
+At 1440p with the mod on, Quality, Balanced and Performance are close together. The graphics card was no longer fully busy there, so the processor sets the limit.
+
+![1440p and 1080p](charts/1440p-1080p.png)
+
+One run per setting, except 4K DLAA (2 off, 2 on) and 4K Quality without the mod (3). Expect a few percent of difference between runs. `dlaa4k` was on only for DLAA at 4K.
 
 Not measured: other graphics cards, combat, indoor areas, sessions of several hours. Results on other PCs will differ.
 
@@ -50,7 +71,16 @@ Not measured: other graphics cards, combat, indoor areas, sessions of several ho
 
 - The game sets itself back to Ultra at every start. That is the game, not this mod.
 - Crash tracing for the graphics card is off with this mod. Turn `overhead` off if you want to send crash reports.
+- The game crashed once while version 1.2 was being tested. The crash data showed a single flipped bit in a memory address, and the test PC runs an overclock that is not fully stable, so the overclock is the likely cause. The same runs finished normally afterwards. If the game crashes for you with the mod and not without it, please open an issue.
 - Tests for the installer (in this repository, not in the release zip): `tests/test-install.ps1 -RealExe <path to Bloodlines2-Win64-Shipping.exe>`. They only work on copies.
+
+## Versions
+
+- **1.2**: `overlap` and `vrs` added. 4K Ultra + DLAA from 63.9 to 70.1 FPS. All DLSS modes measured at 4K and 1440p, plus DLAA at 1080p.
+- **1.1**: `dlaa4k` added. 4K Ultra + DLAA from 59.1 to 63.9 FPS.
+- **1.0**: the freeze fix, cheaper lighting steps and less overhead.
+
+Updating: close the game, run `Uninstall.bat` in the old folder, then `Install.bat` in the new one.
 
 ## Credits
 

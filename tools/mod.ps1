@@ -8,6 +8,8 @@ $KnownExe=@{'5d9b85d6837767ed77211064a3770b1227b41cf0e1a52c0ba38205ccaec4aafc'='
 $Fixes=[ordered]@{
  freeze=[ordered]@{'r.pso.evictiontime'='0'}
  lighting=[ordered]@{'r.VolumetricFog.GridPixelSize'='16';'r.VolumetricFog.GridSizeZ'='64';'r.Lumen.ScreenProbeGather.StochasticInterpolation'='1';'r.Lumen.ScreenProbeGather.IrradianceFormat'='1';'r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth'='0';'r.LumenScene.Radiosity.ProbeSpacing'='8';'r.LumenScene.Radiosity.HemisphereProbeResolution'='3';'r.LumenScene.DirectLighting.MaxLightsPerTile'='4';'r.Lumen.TranslucencyVolume.GridPixelSize'='64';'r.Shadow.Virtual.ResolutionLodBiasLocal'='1'}
+ overlap=[ordered]@{'r.Lumen.Reflections.AsyncCompute'='0'}
+ vrs=[ordered]@{'r.VRS.Enable'='1'}
  dlaa4k=[ordered]@{'r.Lumen.ScreenProbeGather.DownsampleFactor'='24';'r.Lumen.TranslucencyVolume.GridPixelSize'='96';'r.VolumetricFog.GridPixelSize'='24';'r.Shadow.Virtual.ResolutionLodBiasLocal'='1.585';'r.Shadow.Virtual.ResolutionLodBiasLocalMoving'='1.585'}
  overhead=[ordered]@{'r.GPUCrashDebugging.Aftermath'='0';'r.GPUCrashDebugging.Breadcrumbs'='0';'r.pso.PrecompileThreadPoolPercentOfHardwareThreads'='25';'r.PSOPrecache.KeepInMemoryUntilUsed'='1';'d3d12.UploadHeap.BigBlock.PoolSize'='67108864'}
  streaming=[ordered]@{'s.AsyncLoadingTimeLimit'='3';'s.LevelStreamingActorsUpdateTimeLimit'='2';'s.PriorityAsyncLoadingExtraTime'='10';'s.LevelStreamingComponentsRegistrationGranularity'='1'}
