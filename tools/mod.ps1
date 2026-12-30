@@ -10,6 +10,7 @@ $Fixes=[ordered]@{
  lighting=[ordered]@{'r.VolumetricFog.GridPixelSize'='16';'r.VolumetricFog.GridSizeZ'='64';'r.Lumen.ScreenProbeGather.StochasticInterpolation'='1';'r.Lumen.ScreenProbeGather.IrradianceFormat'='1';'r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth'='0';'r.LumenScene.Radiosity.ProbeSpacing'='8';'r.LumenScene.Radiosity.HemisphereProbeResolution'='3';'r.LumenScene.DirectLighting.MaxLightsPerTile'='4';'r.Lumen.TranslucencyVolume.GridPixelSize'='64';'r.Shadow.Virtual.ResolutionLodBiasLocal'='1'}
  overlap=[ordered]@{'r.Lumen.Reflections.AsyncCompute'='0'}
  vrs=[ordered]@{'r.VRS.Enable'='1'}
+ crowd=[ordered]@{} # the game refuses this one in Engine.ini; tools\play.ps1 sets it while the game runs
  dlaa4k=[ordered]@{'r.Lumen.ScreenProbeGather.DownsampleFactor'='24';'r.Lumen.TranslucencyVolume.GridPixelSize'='96';'r.VolumetricFog.GridPixelSize'='24';'r.Shadow.Virtual.ResolutionLodBiasLocal'='1.585';'r.Shadow.Virtual.ResolutionLodBiasLocalMoving'='1.585'}
  overhead=[ordered]@{'r.GPUCrashDebugging.Aftermath'='0';'r.GPUCrashDebugging.Breadcrumbs'='0';'r.pso.PrecompileThreadPoolPercentOfHardwareThreads'='25';'r.PSOPrecache.KeepInMemoryUntilUsed'='1';'d3d12.UploadHeap.BigBlock.PoolSize'='67108864'}
  streaming=[ordered]@{'s.AsyncLoadingTimeLimit'='3';'s.LevelStreamingActorsUpdateTimeLimit'='2';'s.PriorityAsyncLoadingExtraTime'='10';'s.LevelStreamingComponentsRegistrationGranularity'='1'}
@@ -49,7 +50,7 @@ function New-Ini($old,$on){ # keep everything the player had, except lines for s
   while($out.Count -and !$out[$out.Count-1].Trim()){$out.RemoveAt($out.Count-1)}
   if($out.Count){$out.Add('')}
   $out.Add('[SystemSettings]')
-  foreach($f in $on){$out.Add("; Bloodlines 2 performance mod: $f"); foreach($k in $Fixes[$f].Keys){$later=@($on|Where-Object{$on.IndexOf($_) -gt $on.IndexOf($f) -and $Fixes[$_].Contains($k)}); if(!$later.Count){$out.Add("$k=$($Fixes[$f][$k])")}}}
+  foreach($f in $on){if(!$Fixes[$f].Count){continue}; $out.Add("; Bloodlines 2 performance mod: $f"); foreach($k in $Fixes[$f].Keys){$later=@($on|Where-Object{$on.IndexOf($_) -gt $on.IndexOf($f) -and $Fixes[$_].Contains($k)}); if(!$later.Count){$out.Add("$k=$($Fixes[$f][$k])")}}}
   return ($out -join "`r`n")+"`r`n"
 }
 if(!$ConfigDir){$ConfigDir=Join-Path $env:LOCALAPPDATA 'Bloodlines2\Steam\Saved\Config\Windows'}
@@ -101,4 +102,5 @@ $m.when=(Get-Date).ToString('yyyy-MM-dd HH:mm'); $m.fixes=$on; $m.build=$KnownEx
 Set-Ini $ini $new $true
 if((Get-Hash $ini) -ne $m.written){Stop-Mod 'the new config file was not written correctly. Run Uninstall.bat.'}
 Write-Host "Installed for $($m.build). Fixes on: $($on -join ', ')" -ForegroundColor Green
+if('crowd' -in $on){Write-Host 'IMPORTANT: start the game with Play.bat from now on. The crowd fix only works that way.' -ForegroundColor Cyan}
 exit 0

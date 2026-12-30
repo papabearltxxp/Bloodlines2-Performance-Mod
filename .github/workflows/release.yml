@@ -15,5 +15,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           name="Bloodlines2-Performance-Mod-$GITHUB_REF_NAME"
-          git archive --format=zip --prefix="$name/" -o "$name.zip" HEAD Install.bat Uninstall.bat settings.txt README.md tools charts
+          git archive --format=zip --prefix="$name/" -o "$name.zip" HEAD Install.bat Play.bat Uninstall.bat settings.txt README.md tools charts
           gh release create "$GITHUB_REF_NAME" "$name.zip" --verify-tag --title "Bloodlines 2 performance mod ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md

@@ -1,21 +1,21 @@
-Removes the half second freezes while moving through the city, and raises the frame rate. No frame generation. Made for **Steam build 24946020**; the installer refuses any other game version and changes nothing.
+Removes the half second freezes and most of the small stutters while moving through the city, and raises the frame rate. No frame generation. Made for **Steam build 24946020**; the installer refuses any other game version and changes nothing.
 
-**New in 1.2**
-- `overlap`: reflections run while the card would otherwise wait for bounce light.
-- `vrs`: the engine may use variable rate shading, a graphics card feature that shades flat areas in larger blocks.
-- 4K Ultra + DLAA goes from 63.9 FPS in 1.1 to **70.1 FPS**. No difference seen in side by side screenshots.
+**New in 1.3: most of the small stutters are gone**
+- `crowd`: the game built a new model for each pedestrian at the moment they appeared, which often made a small stutter. It no longer does.
+- Same street, 72 seconds each way: **30 stutters with the fix off, 2 with it on** (a stutter is a frame more than 6 ms longer than the ones around it). The slowest moments (1% low) went from 46 to **56 FPS**. The average stays the same: smoother, not faster.
+- Start the game with the new **`Play.bat`**, otherwise this fix stays off.
 
 **Install**
-1. Download `Bloodlines2-Performance-Mod-v1.2.zip` below and unpack it into a folder you will keep.
+1. Download `Bloodlines2-Performance-Mod-v1.3.zip` below and unpack it into a folder you will keep.
 2. Have an older version? Close the game and run `Uninstall.bat` in the old folder first.
 3. Playing with DLAA at 4K? Open `settings.txt` and set `dlaa4k = on`. For everything else, leave it off.
-4. Close the game, double-click `Install.bat`, then start the game from Steam.
+4. Close the game, double-click `Install.bat`, then start the game with `Play.bat`.
 
 `Uninstall.bat` puts your original file back.
 
-**Measured** (RTX 5070 Ti, i9-14900K, Ultra, frame generation off, same 45 second street run)
+**Frame rate and freezes**, measured with 1.2 (RTX 5070 Ti, i9-14900K, Ultra, frame generation off, same 45 second street run)
 
-| Setting | Without the mod | With 1.2 | Gain | Longest freeze |
+| Setting | Without the mod | With the mod | Gain | Longest freeze |
 |---|---|---|---|---|
 | 4K DLAA, `dlaa4k` on | 53.5 FPS | **70.1 FPS** | +31% | 378 ms to 40 ms |
 | 4K DLSS Quality | 77.2 FPS | **92.4 FPS** | +20% | 754 ms to 37 ms |
@@ -27,4 +27,4 @@ Removes the half second freezes while moving through the city, and raises the fr
 | 1440p DLSS Performance | 119.7 FPS | **134.5 FPS** | +12% | 285 ms to 52 ms |
 | 1080p DLAA | 108.7 FPS | **128.9 FPS** | +19% | 105 ms to 30 ms |
 
-Mostly one run per setting. Other graphics cards, combat, indoor areas and sessions of several hours are not measured. Graphs and details are in the README.
+Mostly one run per setting. The stutter fix was measured on one street at 4K Ultra + DLAA. Other graphics cards, combat, indoor areas and sessions of several hours are not measured. Graphs and details are in the README.

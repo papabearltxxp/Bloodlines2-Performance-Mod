@@ -7,6 +7,9 @@ overlap   = on
 vrs       = on
 overhead  = on
 
+# The pedestrian stutter fix. It only works when you start the game with Play.bat.
+crowd     = on
+
 # Only for DLAA at 4K. Leave it off if you play with DLSS Quality, Balanced or Performance.
 dlaa4k    = off
 
