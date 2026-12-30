@@ -1,0 +1,17 @@
+# Bloodlines 2 performance mod - switches. Write on or off, save, then double-click Install.bat again.
+# See README.md for what each one does.
+
+freeze    = on
+lighting  = on
+overhead  = on
+
+# Only for DLAA at 4K. Leave it off if you play with DLSS Quality, Balanced or Performance.
+dlaa4k    = off
+
+# Not proven to help. Left off.
+streaming = off
+cleanup   = off
+physics   = off
+
+# More FPS, but it changes the picture (softer lighting, fewer far lights).
+extrafps  = off
