@@ -1,6 +1,6 @@
 # Bloodlines 2 performance mod
 
-Removes the half second freezes while moving through the city in *Vampire: The Masquerade - Bloodlines 2* on PC, and raises the frame rate by 12 to 31% at Ultra. No frame generation, and no visible difference found in side by side screenshots.
+Removes the half second freezes while moving through the city in *Vampire: The Masquerade - Bloodlines 2* on PC, and raises the frame rate. No frame generation, and no visible difference found in side by side screenshots.
 
 Version 1.2, made for **Steam build 24946020**. The installer refuses any other game version, so a game update needs a new mod version.
 

@@ -1,4 +1,4 @@
-Removes the half second freezes while moving through the city, and raises the frame rate by 12 to 31% at Ultra. No frame generation. Made for **Steam build 24946020**; the installer refuses any other game version and changes nothing.
+Removes the half second freezes while moving through the city, and raises the frame rate. No frame generation. Made for **Steam build 24946020**; the installer refuses any other game version and changes nothing.
 
 **New in 1.2**
 - `overlap`: reflections run while the card would otherwise wait for bounce light.
